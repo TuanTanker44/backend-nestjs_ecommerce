@@ -1,0 +1,62 @@
+[
+  {
+    "email": "admin@example.com",
+    "username": "admin",
+    "passwordHash": "$2b$10$adminhash",
+    "provider": "LOCAL",
+    "firstName": "System",
+    "lastName": "Admin",
+    "gender": "OTHER",
+    "phone": "0900000001",
+    "birthDate": "1990-01-01T00:00:00.000Z",
+    "avatarUrl": "https://example.com/avatar/admin.png",
+    "roles": ["ADMIN"],
+    "status": "ACTIVE",
+    "lastLoginAt": "2025-01-01T10:00:00.000Z"
+  },
+  {
+    "email": "john.doe@gmail.com",
+    "username": "johndoe",
+    "passwordHash": "$2b$10$johnhash",
+    "provider": "LOCAL",
+    "firstName": "John",
+    "lastName": "Doe",
+    "gender": "MALE",
+    "phone": "0900000002",
+    "birthDate": "1995-05-20T00:00:00.000Z",
+    "roles": ["CUSTOMER"],
+    "status": "ACTIVE"
+  },
+  {
+    "email": "jane.smith@gmail.com",
+    "username": "janesmith",
+    "passwordHash": "$2b$10$janehash",
+    "provider": "LOCAL",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "gender": "FEMALE",
+    "birthDate": "1998-08-12T00:00:00.000Z",
+    "avatarUrl": "https://example.com/avatar/jane.png",
+    "roles": ["CUSTOMER"],
+    "status": "ACTIVE"
+  },
+  {
+    "email": "google.user@gmail.com",
+    "provider": "GOOGLE",
+    "firstName": "Google",
+    "lastName": "User",
+    "roles": ["CUSTOMER"],
+    "status": "ACTIVE",
+    "lastLoginAt": "2025-01-02T08:30:00.000Z"
+  },
+  {
+    "email": "banned.user@example.com",
+    "username": "banneduser",
+    "provider": "LOCAL",
+    "firstName": "Banned",
+    "lastName": "User",
+    "roles": ["CUSTOMER"],
+    "status": "BANNED",
+    "deletedAt": "2025-01-03T00:00:00.000Z"
+  }
+]
