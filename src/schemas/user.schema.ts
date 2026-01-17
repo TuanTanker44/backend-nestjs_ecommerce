@@ -9,8 +9,8 @@ export class UserDocument extends Document {
   @Prop({ unique: true, sparse: true })
   username?: string;
 
-  @Prop()
-  passwordHash?: string;
+  @Prop({ required: true })
+  passwordHash!: string;
 
   @Prop({ default: 'LOCAL' })
   provider!: 'LOCAL' | 'GOOGLE' | 'FACEBOOK';
@@ -20,6 +20,9 @@ export class UserDocument extends Document {
 
   @Prop()
   lastName?: string;
+
+  @Prop()
+  address?: Array<string>;
 
   @Prop({ enum: ['MALE', 'FEMALE', 'OTHER'] })
   gender?: string;
