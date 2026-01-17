@@ -11,6 +11,7 @@ import { UserService } from './user.service';
 import { UserDocument } from '../../schemas/user.schema';
 import { Types } from 'mongoose';
 import { RegisterLocalDto } from '../auth/dto/register_local.dto';
+import { UpdateUserDto } from './dto/updateDto';
 
 @Controller('users')
 export class UserController {
@@ -26,9 +27,9 @@ export class UserController {
   @Patch(':id')
   updateUser(
     @Param('id') id: Types.ObjectId,
-    @Body() updateData: Partial<UserDocument>,
+    @Body() updateDto: UpdateUserDto,
   ): Promise<string> {
-    return this.userService.updateUser(id.toString(), updateData);
+    return this.userService.updateUser(id.toString(), updateDto);
   }
   @Delete(':id')
   deleteUser(@Param('id') id: Types.ObjectId): Promise<string> {

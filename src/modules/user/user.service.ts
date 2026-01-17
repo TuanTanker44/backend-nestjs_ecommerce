@@ -11,7 +11,7 @@ interface RegisterUserData {
   password: string;
 }
 
-export interface UpdateUserData {
+interface UpdateUserData {
   email?: string;
   username?: string;
   password?: string;
