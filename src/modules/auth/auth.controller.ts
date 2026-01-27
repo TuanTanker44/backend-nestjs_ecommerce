@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Res } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, Res } from '@nestjs/common';
 import type { Response } from 'express';
 import { LoginDto } from './dto/login.dto';
 import { AuthService } from './auth.service';
@@ -7,6 +7,7 @@ import { RegisterLocalDto } from './dto/register_local.dto';
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+  @HttpCode(200)
   @Post('login')
   async login(
     @Body() dto: LoginDto,
@@ -19,8 +20,9 @@ export class AuthController {
       sameSite: 'strict',
       maxAge: 15 * 60 * 1000, // 15 minutes
     });
-    return authentication;
+    return { accessToken: authentication.accessToken };
   }
+  @HttpCode(201)
   @Post('register')
   register(@Body() dto: RegisterLocalDto) {
     return this.authService.register(dto);

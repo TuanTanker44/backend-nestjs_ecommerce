@@ -1,11 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
-import { UserDocument } from '../../schemas/user.schema';
+import { UserDocument } from '../../../schemas/user.schema';
 
 @Injectable()
 export class UserRepository {
-  constructor(@InjectModel('User') private UserModel: Model<UserDocument>) {}
+  constructor(
+    @InjectModel(UserDocument.name) private UserModel: Model<UserDocument>,
+  ) {}
   create(user: Partial<UserDocument>): Promise<UserDocument> {
     return this.UserModel.create(user);
   }
@@ -35,7 +37,7 @@ export class UserRepository {
   ): Promise<UserDocument | null> {
     return this.UserModel.findByIdAndUpdate(
       id,
-      { password: passwordHash },
+      { passwordHash },
       { new: true },
     ).exec();
   }

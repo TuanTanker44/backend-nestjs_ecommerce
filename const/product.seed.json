@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Áo thun nam basic",
+    "slug": "ao-thun-nam-basic",
+    "description": "Áo thun nam cotton 100%, form regular, dễ phối đồ.",
+    "price": 150000,
+    "discountPrice": 120000,
+    "currency": "VND",
+    "stock": 100,
+    "isActive": true,
+    "images": [
+      "https://example.com/images/ao-thun-1.jpg",
+      "https://example.com/images/ao-thun-2.jpg"
+    ],
+    "categoryId": "fashion-men",
+    "tags": ["ao-thun", "nam", "basic"],
+    "sold": 35,
+    "rating": 4.5,
+    "reviewCount": 12
+  },
+  {
+    "name": "Quần jean nữ ống suông",
+    "slug": "quan-jean-nu-ong-suong",
+    "description": "Quần jean nữ ống suông, phong cách Hàn Quốc.",
+    "price": 320000,
+    "discountPrice": 290000,
+    "currency": "VND",
+    "stock": 60,
+    "isActive": true,
+    "images": ["https://example.com/images/jean-nu-1.jpg"],
+    "categoryId": "fashion-women",
+    "tags": ["quan-jean", "nu", "ong-suong"],
+    "sold": 20,
+    "rating": 4.2,
+    "reviewCount": 8
+  },
+  {
+    "name": "Tai nghe Bluetooth AirBass X1",
+    "slug": "tai-nghe-bluetooth-airbass-x1",
+    "description": "Tai nghe Bluetooth chống ồn, pin 24 giờ.",
+    "price": 850000,
+    "discountPrice": 0,
+    "currency": "VND",
+    "stock": 40,
+    "isActive": true,
+    "images": ["https://example.com/images/airbass-x1.jpg"],
+    "categoryId": "electronics-audio",
+    "tags": ["tai-nghe", "bluetooth", "am-thanh"],
+    "sold": 15,
+    "rating": 4.8,
+    "reviewCount": 20
+  },
+  {
+    "name": "Bàn phím cơ K87 RGB",
+    "slug": "ban-phim-co-k87-rgb",
+    "description": "Bàn phím cơ switch red, LED RGB, phù hợp chơi game.",
+    "price": 1200000,
+    "discountPrice": 990000,
+    "currency": "VND",
+    "stock": 25,
+    "isActive": true,
+    "images": [
+      "https://example.com/images/k87-1.jpg",
+      "https://example.com/images/k87-2.jpg"
+    ],
+    "categoryId": "electronics-accessories",
+    "tags": ["ban-phim-co", "gaming", "rgb"],
+    "sold": 10,
+    "rating": 4.6,
+    "reviewCount": 5
+  }
+]

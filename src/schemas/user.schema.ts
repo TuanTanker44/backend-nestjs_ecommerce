@@ -46,7 +46,16 @@ export class UserDocument extends Document {
   lastLoginAt?: Date;
 
   @Prop()
+  createdAt!: Date;
+
+  @Prop()
+  updatedAt!: Date;
+
+  @Prop()
   deletedAt?: Date;
+
+  @Prop()
+  wishlist?: Array<string>;
 }
 
 export const UserSchema = SchemaFactory.createForClass(UserDocument);

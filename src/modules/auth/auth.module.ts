@@ -4,11 +4,12 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UserModule } from '../user/user.module';
-import { AuthRepositoryService } from './auth.repository';
+import { RefreshTokenModule } from './refreshtoken/refreshtoken.module';
 
 @Module({
   imports: [
     UserModule,
+    RefreshTokenModule,
     ConfigModule.forRoot({ isGlobal: true }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -19,7 +20,8 @@ import { AuthRepositoryService } from './auth.repository';
       }),
     }),
   ],
-  providers: [AuthService, AuthRepositoryService],
+  providers: [AuthService],
   controllers: [AuthController],
+  exports: [AuthService],
 })
 export class AuthModule {}

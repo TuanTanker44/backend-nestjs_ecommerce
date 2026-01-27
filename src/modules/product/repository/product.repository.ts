@@ -6,7 +6,7 @@ import { ProductDocument } from 'src/schemas/product.schema';
 @Injectable()
 export class ProductRepository {
   constructor(
-    @InjectModel('Product')
+    @InjectModel(ProductDocument.name)
     private readonly ProductModel: Model<ProductDocument>,
   ) {}
   create(product: Partial<ProductDocument>): Promise<ProductDocument> {

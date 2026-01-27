@@ -1,28 +1,28 @@
 import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
-import { RefreshTokenDocument } from '../../../schemas/refreshtoken.schema';
+import { RefreshTokenDocument } from '../../../../schemas/refreshtoken.schema';
 
 @Injectable()
 export class RefreshTokenRepository {
   constructor(
     @InjectModel(RefreshTokenDocument.name)
-    private readonly model: Model<RefreshTokenDocument>,
+    private readonly RTmodel: Model<RefreshTokenDocument>,
   ) {}
 
   create(data: Partial<RefreshTokenDocument>) {
-    return this.model.create(data);
+    return this.RTmodel.create(data);
   }
 
   findByToken(token: string) {
-    return this.model.findOne({ token });
+    return this.RTmodel.findOne({ token });
   }
 
   revoke(token: string) {
-    return this.model.updateOne({ token }, { revoked: true });
+    return this.RTmodel.updateOne({ token }, { revoked: true });
   }
 
   revokeAllByUser(userId: string) {
-    return this.model.updateMany({ userId }, { revoked: true });
+    return this.RTmodel.updateMany({ userId }, { revoked: true });
   }
 }

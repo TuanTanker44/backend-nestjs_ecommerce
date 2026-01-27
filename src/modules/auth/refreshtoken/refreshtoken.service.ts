@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { randomUUID } from 'crypto';
-import { RefreshTokenRepository } from './refreshtoken.repository';
+import { RefreshTokenRepository } from './repository/refreshtoken.repository';
 
 @Injectable()
 export class RefreshTokenService {

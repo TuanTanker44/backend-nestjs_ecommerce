@@ -21,9 +21,6 @@ export class ProductDocument extends Document {
   @Prop({ default: 'VND' })
   currency?: string;
 
-  @Prop({ default: 0 })
-  stock?: number;
-
   @Prop({ default: true })
   isActive?: boolean;
 

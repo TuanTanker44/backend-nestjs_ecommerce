@@ -5,7 +5,7 @@ import {
   RefreshTokenSchema,
 } from '../../../schemas/refreshtoken.schema';
 import { RefreshTokenService } from './refreshtoken.service';
-import { RefreshTokenRepository } from './refreshtoken.repository';
+import { RefreshTokenRepository } from './repository/refreshtoken.repository';
 
 @Module({
   imports: [

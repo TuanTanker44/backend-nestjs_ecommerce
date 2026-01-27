@@ -2,29 +2,15 @@ import {
   Injectable,
   ConflictException,
   UnauthorizedException,
+  NotFoundException,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-import { UserRepository } from './user.repository';
+import { UserRepository } from './repository/user.repository';
+import { mapUserToResponse } from './mappers/user.mapper';
 
 interface RegisterUserData {
   email: string;
   password: string;
-}
-
-interface UpdateUserData {
-  email?: string;
-  username?: string;
-  password?: string;
-  provider?: 'LOCAL' | 'GOOGLE' | 'FACEBOOK';
-  firstName?: string;
-  lastName?: string;
-  address?: Array<string>;
-  gender?: string;
-  phone?: string;
-  birthDate?: Date;
-  avatarUrl?: string;
-  roles?: string[];
-  status?: string;
 }
 
 @Injectable()
@@ -61,11 +47,21 @@ export class UserService {
   }
 
   async getUserById(id: string) {
-    return this.userRepository.getById(id);
+    const user = await this.userRepository.getById(id);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return mapUserToResponse(user);
   }
 
   async getUserByEmail(email: string) {
-    return this.userRepository.getByEmail(email);
+    const user = await this.userRepository.getByEmail(email);
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    return mapUserToResponse(user);
   }
 
   async updatePassword(id: string, newPassword: string) {
@@ -77,9 +73,9 @@ export class UserService {
     return this.userRepository.updateRoles(id, roles);
   }
 
-  async updateUser(id: string, data: UpdateUserData): Promise<string> {
+  async updateUser(id: string, data: Partial<any>): Promise<string> {
     if (data.password) {
-      const passwordHash = await bcrypt.hash(data.password, 10);
+      const passwordHash = await bcrypt.hash(data.password as string, 10);
       data.password = passwordHash;
     }
     return this.userRepository

@@ -6,11 +6,10 @@ import { UserModule } from './modules/user/user.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './modules/auth/auth.module';
-import { RefreshtokenModule } from './modules/auth/refreshtoken/refreshtoken.module';
-import { RefreshtokenRepositoryService } from './modules/auth/refreshtoken/refreshtoken.repository';
-import { ProductService } from './modules/product/product.service';
-import { ProductController } from './modules/product/product.controller';
+import { RefreshTokenModule } from './modules/auth/refreshtoken/refreshtoken.module';
 import { ProductModule } from './modules/product/product.module';
+import { CartModule } from './modules/cart/cart.module';
+import { InventoryModule } from './modules/inventory/inventory.module';
 
 @Module({
   imports: [
@@ -22,10 +21,12 @@ import { ProductModule } from './modules/product/product.module';
     MongooseModule.forRoot(process.env.MONGO_URI || '', {
       dbName: process.env.MONGO_DB_NAME,
     }),
-    RefreshtokenModule,
+    RefreshTokenModule,
     ProductModule,
+    CartModule,
+    InventoryModule,
   ],
-  controllers: [AppController, ProductController],
-  providers: [AppService, RefreshtokenRepositoryService, ProductService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}
