@@ -1,4 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document } from 'mongoose';
 
 @Schema()
 export class InventoryDocument extends Document {
@@ -13,6 +14,12 @@ export class InventoryDocument extends Document {
 
   @Prop({ required: true })
   availableStock!: number;
+
+  @Prop({ default: 0 })
+  soldStock?: number;
+
+  @Prop({ default: 0 })
+  version?: number;
 }
 
 export const InventorySchema = SchemaFactory.createForClass(InventoryDocument);

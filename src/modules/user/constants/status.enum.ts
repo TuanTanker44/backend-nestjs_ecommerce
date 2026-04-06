@@ -1,5 +1,5 @@
 export enum status {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  BANNED = 'BANNED',
+  active = 'ACTIVE',
+  inactive = 'INACTIVE',
+  banned = 'BANNED',
 }

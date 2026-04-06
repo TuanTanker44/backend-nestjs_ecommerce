@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 import { UserDocument } from '../../../schemas/user.schema';
 
@@ -11,17 +11,36 @@ export class UserRepository {
   create(user: Partial<UserDocument>): Promise<UserDocument> {
     return this.UserModel.create(user);
   }
+  getAllUsers(): Promise<UserDocument[]> {
+    return this.UserModel.find().exec();
+  }
   getById(id: string): Promise<UserDocument | null> {
     return this.UserModel.findById(id).exec();
   }
   getByEmail(email: string): Promise<UserDocument | null> {
     return this.UserModel.findOne({ email }).exec();
   }
-  updateById(
+  async updateById(
     id: string,
     data: Partial<UserDocument>,
   ): Promise<UserDocument | null> {
-    return this.UserModel.findByIdAndUpdate(id, data, { new: true }).exec();
+    if (!Types.ObjectId.isValid(id)) {
+      throw new Error('Invalid user id');
+    }
+
+    const user = await this.UserModel.findByIdAndUpdate(
+      id,
+      { $set: data },
+      {
+        new: true,
+        runValidators: true,
+        strict: 'throw',
+      },
+    ).exec();
+    if (!user) {
+      throw new Error('User not found');
+    }
+    return user;
   }
   deleteById(id: string): Promise<UserDocument | null> {
     return this.UserModel.findByIdAndDelete(id).exec();

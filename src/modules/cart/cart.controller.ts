@@ -11,14 +11,16 @@ export class CartController {
   @Patch('/:userId/items/add')
   updateItems(
     @Param('userId') userId: string,
-    @Body('items') items: { productId: string; quantity: number }[],
+    @Body('items')
+    items: { productId: string; quantity: number; price: number }[],
   ) {
     return this.cartService.updateItemQuantity(userId, items);
   }
   @Patch('/:userId/items/remove')
   removeItems(
     @Param('userId') userId: string,
-    @Body('items') items: { productId: string; quantity: number }[],
+    @Body('items')
+    items: { productId: string; quantity: number; price: number }[],
   ) {
     return this.cartService.removeItems(userId, items);
   }

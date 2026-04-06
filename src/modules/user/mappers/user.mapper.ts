@@ -1,9 +1,12 @@
 import { UserDocument } from '../../../schemas/user.schema';
-import { GetUserResponseDto } from '../dto/get-user.respond.dto';
+// import { GetUserResponseDto } from '../dto/get-user.respond.dto';
 import { gender } from '../constants/gender.enum';
 import { status } from '../constants/status.enum';
+import { GetUserByAdminResponseDto } from '../dto/get-user-admin.respond.dto';
 
-export function mapUserToResponse(user: UserDocument): GetUserResponseDto {
+export function mapUserToResponse(
+  user: UserDocument,
+): GetUserByAdminResponseDto {
   return {
     id: user._id.toString(),
     email: user.email,
@@ -22,6 +25,7 @@ export function mapUserToResponse(user: UserDocument): GetUserResponseDto {
     avatarUrl: user.avatarUrl,
     roles: user.roles,
     status: user.status as status,
+    tokenVersion: user.tokenVersion,
     lastLoginAt: user.lastLoginAt,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,

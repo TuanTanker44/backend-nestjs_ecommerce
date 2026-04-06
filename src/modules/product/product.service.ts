@@ -16,11 +16,4 @@ export class ProductService {
   deleteProductById(id: string): Promise<any> {
     return this.productRepository.deleteById(id);
   }
-  // async isAvailable(id: string): Promise<boolean> {
-  //   const product = await this.productRepository.getById(id);
-  //   if (!product) {
-  //     return false;
-  //   }
-  //   return product.isActive && product.stock! > 0 ? true : false;
-  // }
 }

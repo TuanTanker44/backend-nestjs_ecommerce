@@ -4,6 +4,7 @@ import { CartRepository } from './repository/cart.repository';
 interface CartItem {
   productId: string;
   quantity: number;
+  price: number;
 }
 
 @Injectable()
@@ -62,7 +63,7 @@ export class CartService {
     const updatedItems = currentItems.map((currentItem) => {
       const item = items.find((i) => i.productId === currentItem.productId);
       if (item) {
-        return { ...currentItem, quantity: item.quantity };
+        return { ...currentItem, quantity: item.quantity, price: item.price };
       }
       return currentItem;
     });

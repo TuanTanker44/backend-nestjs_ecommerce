@@ -31,7 +31,7 @@ export class UserDocument extends Document {
   phone?: string;
 
   @Prop()
-  birthDate?: Date;
+  birthDate?: string;
 
   @Prop()
   avatarUrl?: string;
@@ -41,6 +41,9 @@ export class UserDocument extends Document {
 
   @Prop({ enum: ['ACTIVE', 'INACTIVE', 'BANNED'], default: 'ACTIVE' })
   status!: string;
+
+  @Prop({ default: 0 })
+  tokenVersion!: number;
 
   @Prop()
   lastLoginAt?: Date;
@@ -53,9 +56,6 @@ export class UserDocument extends Document {
 
   @Prop()
   deletedAt?: Date;
-
-  @Prop()
-  wishlist?: Array<string>;
 }
 
 export const UserSchema = SchemaFactory.createForClass(UserDocument);

@@ -6,8 +6,13 @@ export class CartDocument extends Document {
   @Prop({ required: true })
   userId!: string;
 
-  @Prop({ type: [{ productId: String, quantity: Number }], default: [] })
-  items!: Array<{ productId: string; quantity: number }>;
+  @Prop({
+    type: [{ productId: String, quantity: Number, price: Number }],
+  })
+  items!: Array<{ productId: string; quantity: number; price: number }>;
+
+  @Prop({ required: true, default: 'ACTIVE' })
+  status!: string;
 
   @Prop()
   updatedAt?: Date;

@@ -1,34 +1,37 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { RefreshTokenRepository } from './repository/refreshtoken.repository';
+import { UserService } from 'src/modules/user/user.service';
+import { GetUserByAdminResponseDto } from 'src/modules/user/dto/get-user-admin.respond.dto';
 
 @Injectable()
 export class RefreshTokenService {
   constructor(
     private readonly refreshTokenRepository: RefreshTokenRepository,
+    private readonly userService: UserService,
   ) {}
   // Tạo một refresh token mới
-  async create(userId: string): Promise<string> {
+  async generate(userId: string): Promise<string> {
     const token = randomUUID();
 
     await this.refreshTokenRepository.create({
       userId,
       token,
-      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      expiresAt: this.getExpirationDate(),
     });
 
     return token;
   }
 
   // Kiểm tra tính hợp lệ của refresh token
-  async validate(token: string) {
+  async validate(token: string): Promise<GetUserByAdminResponseDto> {
     const storedToken = await this.refreshTokenRepository.findByToken(token);
 
     if (!storedToken) {
       throw new UnauthorizedException('Refresh token not found');
     }
 
-    if (storedToken.revoked) {
+    if (storedToken.isRevoked) {
       throw new UnauthorizedException('Refresh token revoked');
     }
 
@@ -36,15 +39,15 @@ export class RefreshTokenService {
       throw new UnauthorizedException('Refresh token expired');
     }
 
-    return storedToken;
+    return this.userService.getUserById(storedToken.userId.toString());
   }
 
   // Thu hồi token, cung cấp token mới
   async rotate(oldToken: string): Promise<string> {
-    const storedToken = await this.validate(oldToken);
+    const validateOldToken = await this.validate(oldToken);
 
     await this.refreshTokenRepository.revoke(oldToken);
-    return this.create(storedToken.userId.toString());
+    return this.generate(validateOldToken.id.toString());
   }
 
   // Thu hồi một token cụ thể

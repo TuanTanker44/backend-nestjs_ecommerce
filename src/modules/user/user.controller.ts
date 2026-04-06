@@ -1,7 +1,6 @@
 import {
   Controller,
   Get,
-  Post,
   Param,
   Patch,
   Delete,
@@ -9,32 +8,71 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { UserService } from './user.service';
-import { Types } from 'mongoose';
-import { RegisterLocalDto } from '../auth/dto/register_local.dto';
 import { UpdateUserDto } from './dto/update.dto';
 import { GetUserResponseDto } from './dto/get-user.respond.dto';
-import { UserDocument } from 'src/schemas/user.schema';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { JwtAuthGuard } from '../auth/guard/jwt-auth.guard';
+import { Role } from '../auth/enums/role.enum';
+import { Roles } from '../auth/decorators/role.decorator';
 
 @Controller('users')
 export class UserController {
   constructor(private readonly userService: UserService) {}
+  @UseGuards(JwtAuthGuard)
+  @Get()
+  getAllUsers(): Promise<GetUserResponseDto[]> {
+    return this.userService.getAllUsers();
+  }
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
-  getUserById(@Param('id') id: Types.ObjectId): Promise<GetUserResponseDto> {
-    return this.userService.getUserById(id.toString());
+  getUserById(@Param('id') id: string): Promise<GetUserResponseDto> {
+    return this.userService.getUserById(id);
   }
-  @Post()
-  createUser(@Body() dto: RegisterLocalDto): Promise<UserDocument> {
-    return this.userService.register(dto);
+  @UseGuards(JwtAuthGuard)
+  @Get('me')
+  getCurrentUser(@CurrentUser() userId: string): Promise<GetUserResponseDto> {
+    return this.userService.getUserById(userId);
   }
+  @UseGuards(JwtAuthGuard)
+  @Get('email/:email')
+  getUserByEmail(@Param('email') email: string): Promise<GetUserResponseDto> {
+    return this.userService.getUserByEmail(email);
+  }
+  @UseGuards(JwtAuthGuard)
   @Patch(':id')
-  updateUser(
-    @Param('id') id: Types.ObjectId,
+  async updateUser(
+    @Param('id') id: string,
     @Body() updateDto: UpdateUserDto,
-  ): Promise<string> {
-    return this.userService.updateUser(id.toString(), updateDto);
+  ): Promise<GetUserResponseDto> {
+    try {
+      return await this.userService.updateUser(id, updateDto);
+    } catch (error) {
+      console.error('Update error:', error);
+      throw error;
+    }
   }
+  @UseGuards(JwtAuthGuard)
+  @Roles(Role.admin)
+  @Patch(':id/roles')
+  async updateRoles(
+    @Param('id') id: string,
+    @Body('roles') roles: string[],
+  ): Promise<GetUserResponseDto> {
+    return this.userService.updateRoles(id, roles);
+  }
+  @UseGuards(JwtAuthGuard)
+  @Roles(Role.admin)
+  @Patch(':id/status')
+  async updateStatus(
+    @Param('id') id: string,
+    @Body('status') status: string,
+  ): Promise<GetUserResponseDto> {
+    return this.userService.updateStatus(id, status);
+  }
+  @UseGuards(JwtAuthGuard)
+  @Roles(Role.admin)
   @Delete(':id')
-  deleteUser(@Param('id') id: Types.ObjectId): Promise<string> {
-    return this.userService.deleteUser(id.toString());
+  async deleteUser(@Param('id') id: string): Promise<GetUserResponseDto> {
+    return this.userService.deleteUser(id);
   }
 }

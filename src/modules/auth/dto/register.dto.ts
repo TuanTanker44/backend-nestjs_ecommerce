@@ -5,15 +5,23 @@ import {
   MinLength,
   MaxLength,
   IsDateString,
+  IsNotEmpty,
+  Matches,
 } from 'class-validator';
 
-export class RegisterLocalDto {
+export class RegisterDto {
   @IsEmail()
   email!: string;
 
+  @MinLength(8, {
+    message: 'Password must be at least 8 characters long',
+  })
   @IsString()
-  @MinLength(8)
-  @MaxLength(64)
+  @IsNotEmpty()
+  @Matches(/((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/, {
+    message:
+      'Password is too weak: must have 1 upper case letter, 1 lower case letter, 1 number or special character',
+  })
   password!: string;
 
   @IsOptional()
@@ -24,12 +32,12 @@ export class RegisterLocalDto {
 
   @IsOptional()
   @IsString()
-  @MaxLength(50)
+  @MaxLength(15)
   firstName?: string;
 
   @IsOptional()
   @IsString()
-  @MaxLength(50)
+  @MaxLength(15)
   lastName?: string;
 
   @IsOptional()

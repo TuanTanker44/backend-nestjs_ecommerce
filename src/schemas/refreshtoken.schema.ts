@@ -10,13 +10,25 @@ export class RefreshTokenDocument extends Document {
   token!: string;
 
   @Prop({ required: true })
+  deviceId?: string;
+
+  @Prop({ required: true })
+  ipAddress!: string;
+
+  @Prop({ required: true })
+  userAgent!: string;
+
+  @Prop({ required: true })
+  familyId!: string;
+
+  @Prop({ required: true })
+  parentTokenId!: string;
+
+  @Prop({ required: true })
   expiresAt!: Date;
 
   @Prop({ default: false })
-  revoked!: boolean;
-
-  @Prop()
-  deviceId?: string;
+  isRevoked!: boolean;
 }
 
 export const RefreshTokenSchema =

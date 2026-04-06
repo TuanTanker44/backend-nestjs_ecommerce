@@ -41,6 +41,9 @@ export class ProductDocument extends Document {
 
   @Prop({ default: 0 })
   reviewCount?: number;
+
+  @Prop()
+  isDeleted?: boolean;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(ProductDocument);

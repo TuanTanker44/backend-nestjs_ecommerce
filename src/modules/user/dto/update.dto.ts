@@ -1,44 +1,60 @@
+// update-user.dto.ts
 import {
-  IsEmail,
   IsOptional,
+  IsEmail,
   IsString,
   MinLength,
-  MaxLength,
-  IsDateString,
+  IsArray,
 } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class UpdateUserDto {
-  @IsEmail()
+  @ApiProperty({ required: false })
   @IsOptional()
+  @IsEmail()
+  @Transform(({ value }: { value: string }) => value?.toLowerCase().trim())
   email?: string;
 
-  @IsString()
-  @MinLength(8)
-  @MaxLength(64)
-  @IsOptional()
-  password?: string;
-
+  @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
-  @MinLength(3)
-  @MaxLength(30)
+  @MinLength(4)
   username?: string;
 
+  @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
-  @MaxLength(50)
+  @MinLength(8)
+  passwordHash?: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
   firstName?: string;
 
+  @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
-  @MaxLength(50)
   lastName?: string;
 
+  @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
   phone?: string;
 
+  @ApiProperty({ required: false, type: [String] })
   @IsOptional()
-  @IsDateString()
-  birthDate?: Date;
+  @IsArray()
+  @IsString({ each: true })
+  address?: string[];
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  birthDate?: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  avatarUrl?: string;
 }
